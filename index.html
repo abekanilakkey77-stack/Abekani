@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="ABEKAN - Portfolio of Abekani Ismail, Web Developer in Uganda. I build websites for schools, businesses, churches and shops.">
+<meta name="keywords" content="Abekani Ismail, ABEKAN, Web Developer Uganda, Website Designer Uganda, Build Website Uganda">
+<meta name="author" content="Abekani Ismail">
+<meta property="og:title" content="ABEKAN | Abekani Ismail - Web Developer Uganda">
+<meta property="og:description" content="I build fast, beautiful websites that bring customers. Based in Uganda, building for the world.">
+<meta property="og:type" content="website">
+<meta name="google-site-verification" content="PASTE_YOUR_NEW_CODE_HERE">
+<title>ABEKAN | Abekani Ismail - Web Developer Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--bg2:#0b192b;--panel:#10233a;--gold:#d8b66e;--white:#f5f7fb;--muted:#a8b5c6;--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+section{padding:90px 0;scroll-margin-top:85px}
+h1,h2,h3{font-family:'Manrope',sans-serif;line-height:1.2}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:14px}
+.section-heading{max-width:650px;margin-bottom:40px}
+.section-heading h2{font-size:clamp(30px,5vw,46px);margin-bottom:15px}
+.section-heading p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:13px;transition:.25s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--gold);color:#101a27}
+.btn-primary:hover{background:#f0d99e;transform:translateY(-3px)}
+.btn-outline{border-color:var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(216,182,110,.1)}
+header{position:sticky;top:0;z-index:1000;background:rgba(7,17,31,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:2px;font-size:19px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);border-radius:12px}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:21px}
+.hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;padding:85px 0}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(31,91,145,.17);filter:blur(100px);right:-100px;top:20px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:60px;position:relative;z-index:1}
+.hero h1{font-size:clamp(43px,7vw,75px);letter-spacing:-3px;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero-text{max-width:600px;color:var(--muted);font-size:16px;margin-bottom:30px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
+.hero-note{margin-top:35px;color:var(--muted);font-size:12px;letter-spacing:1px}
+.profile-card{min-height:390px;border:1px solid rgba(216,182,110,.35);background:linear-gradient(145deg,#142d49,#0b192b);border-radius:30px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.profile-card:before,.profile-card:after{content:"";position:absolute;border:1px solid rgba(216,182,110,.2);border-radius:50%}
+.profile-card:before{width:290px;height:290px}
+.profile-card:after{width:220px;height:220px}
+.initials{font-family:'Manrope',sans-serif;font-size:100px;font-weight:800;color:var(--gold);position:relative;z-index:2}
+.profile-label{position:absolute;bottom:25px;left:25px;right:25px;z-index:3;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-panel{background:var(--panel);border:1px solid var(--line);padding:35px;border-radius:20px}
+.about-panel h3{font-size:24px;margin-bottom:18px}
+.about-panel p{color:var(--muted);margin-bottom:15px}
+.info-list{display:grid;gap:20px}
+.info-item{display:flex;gap:15px}
+.info-icon{color:var(--gold);font-size:22px}
+.info-item strong{display:block}
+.info-item span:last-child{color:var(--muted);font-size:13px}
+.dark-section{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:.3s}
+.service-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.service-icon{font-size:30px;margin-bottom:20px;display:block}
+.service-card h3{font-size:19px;margin-bottom:12px}
+.service-card p{color:var(--muted);font-size:14px}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:13px}
+.skill{padding:12px 18px;border:1px solid rgba(216,182,110,.3);color:#f0d99e;border-radius:8px;background:rgba(216,182,110,.05);font-size:13px;font-weight:600}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.project-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
+.project-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.project-cover{min-height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#173a5d,#091729);color:var(--gold);font-family:'Manrope',sans-serif;font-size:32px;font-weight:800}
+.project-content{padding:27px}
+.project-content h3{font-size:21px;margin:10px 0}
+.project-content p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.project-tag{color:var(--gold);font-size:10px;letter-spacing:1px}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.process-card{border-top:1px solid var(--gold);padding:25px 10px}
+.process-number{font-size:35px;color:var(--gold);font-weight:800}
+.process-card h3{margin:12px 0}
+.process-card p{color:var(--muted);font-size:14px}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.insight-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.insight-card h3{margin:12px 0;font-size:18px}
+.insight-card p{color:var(--muted);font-size:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;text-align:center}
+.price-card.featured{border-color:var(--gold);background:#162d4a}
+.price-card h3{margin-bottom:10px}
+.price{font-size:32px;color:var(--gold);font-weight:800;margin:15px 0}
+.price-card p{color:var(--muted);font-size:14px;margin-bottom:18px;line-height:1.9}
+.whatsapp-float{position:fixed;left:18px;bottom:18px;z-index:999;background:#25D366;color:white!important;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:50px;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.contact-details{display:grid;gap:22px;margin-top:25px}
+.contact-item{display:flex;gap:14px}
+.contact-item .symbol{color:var(--gold);font-size:22px}
+.contact-item small{display:block;color:var(--muted)}
+.contact-form{padding:30px;border:1px solid var(--line);background:var(--panel);border-radius:20px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#f0d99e}
+.form-group input,.form-group textarea{width:100%;padding:14px;background:#091728;border:1px solid var(--line);border-radius:8px;color:white;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{min-height:130px;resize:vertical}
+.form-status{color:var(--gold);font-size:13px;margin-top:12px}
+.admin-section{display:none;background:#081525}
+.admin-section.visible{display:block}
+.admin-box{max-width:650px;padding:30px;border:1px solid var(--line);background:var(--panel);border-radius:20px}
+.admin-box input{width:100%;padding:12px;background:#091728;border:1px solid var(--line);color:white;border-radius:7px;margin:8px 0 15px}
+.admin-results{margin-top:25px;display:grid;gap:15px}
+.enquiry{padding:18px;background:#091728;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+footer{padding:35px 0;border-top:1px solid var(--line);background:#050d18}
+.footer-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-content p{color:var(--muted);font-size:12px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);font-size:12px}
+.footer-links a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+.menu-btn{display:block;cursor:pointer}
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#091728;padding:25px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}
+.nav-links.open{display:flex}
+.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+.services-grid,.insights-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:auto}
+}
+@media(max-width:560px){
+section{padding:70px 0}
+.services-grid,.projects-grid,.insights-grid,.process-grid,.pricing-grid{grid-template-columns:1fr}
+.hero h1{letter-spacing:-2px}
+.about-panel,.contact-form{padding:23px}
+.profile-card{min-height:280px}
+.initials{font-size:80px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="container navbar">
+<a href="#home" class="brand"><span class="brand-mark">AI</span><span>ABEKAN</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#expertise">EXPERTISE</a><a href="#portfolio">PORTFOLIO</a><a href="#pricing">PRICING</a><a href="#contact">LET'S TALK</a><a href="#admin">ADMIN</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div class="reveal">
+<span class="eyebrow">WEB DEVELOPER • DIGITAL CREATOR</span>
+<h1>Ideas deserve a powerful <span>digital presence.</span></h1>
+<p class="hero-text">Hello, I'm <strong>Abekani Ismail</strong>, the founder of ABEKAN. I create modern digital experiences through website design, development and creative technology.</p>
+<div class="hero-buttons"><a href="#portfolio" class="btn btn-primary">EXPLORE MY WORK ↗</a><a href="#contact" class="btn btn-outline">LET'S CONNECT</a></div>
+<p class="hero-note">BASED IN UGANDA · BUILDING FOR THE DIGITAL WORLD</p>
+</div>
+<div class="profile-card reveal" style="padding:0;overflow:hidden">
+<img src="profile.jpg" alt="Abekani Ismail" style="width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0">
+<div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(7,17,31,.95) 0%, rgba(7,17,31,0) 45%);z-index:1"></div>
+<div class="profile-label" style="z-index:2"><span>ABEKANI ISMAIL</span><span>FOUNDER & DEVELOPER</span></div>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">GET TO KNOW ME</span><h2>About <span class="gold">ABEKAN.</span></h2><p>A personal brand built around creativity, technology and meaningful digital solutions.</p></div>
+<div class="about-grid">
+<div class="about-panel reveal"><h3>Turning ideas into digital experiences.</h3><p>ABEKAN is my personal digital brand, founded by Abekani Ismail. It represents my interest in web development, creative design and building useful online platforms.</p><p>My goal is to keep learning, improve my skills and create digital experiences that help people, organisations and businesses communicate with the world.</p><a href="#contact" class="btn btn-outline">WORK WITH ME ↗</a></div>
+<div class="info-list reveal">
+<div class="info-item"><span class="info-icon">✦</span><div><strong>My Mission</strong><span>To create useful and attractive digital experiences.</span></div></div>
+<div class="info-item"><span class="info-icon">◇</span><div><strong>My Approach</strong><span>Creativity, continuous learning and attention to detail.</span></div></div>
+<div class="info-item"><span class="info-icon">◎</span><div><strong>My Location</strong><span>Uganda</span></div></div>
+<div class="info-item"><span class="info-icon">↗</span><div><strong>My Focus</strong><span>Web design, development and digital innovation.</span></div></div>
+</div>
+</div>
+</div>
+</section>
+<section id="services" class="dark-section">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">WHAT I DO</span><h2>Services & <span class="gold">Solutions.</span></h2><p>Digital services focused on creating a professional online presence.</p></div>
+<div class="services-grid">
+<div class="service-card reveal"><span class="service-icon">✧</span><h3>Website Design</h3><p>Clean, modern and attractive website layouts designed around a clear purpose.</p></div>
+<div class="service-card reveal"><span class="service-icon">⌘</span><h3>Website Development</h3><p>Building responsive websites using modern web technologies.</p></div>
+<div class="service-card reveal"><span class="service-icon">↻</span><h3>Website Redesign</h3><p>Improving existing websites with a fresh layout and better user experience.</p></div>
+<div class="service-card reveal"><span class="service-icon">▤</span><h3>Database Integration</h3><p>Connecting websites to databases and backend services when required.</p></div>
+<div class="service-card reveal"><span class="service-icon">▣</span><h3>Web Applications</h3><p>Creating interactive web experiences for projects and organisations.</p></div>
+<div class="service-card reveal"><span class="service-icon">☁</span><h3>Deployment & Support</h3><p>Helping prepare websites for hosting and making them available online.</p></div>
+</div>
+</div>
+</section>
+<section id="expertise">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">MY TECHNICAL TOOLKIT</span><h2>Skills & <span class="gold">Expertise.</span></h2><p>Technologies and concepts I work with while continuing to develop my skills.</p></div>
+<div class="skills-wrap reveal"><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Responsive Design</span><span class="skill">Supabase</span><span class="skill">Netlify</span><span class="skill">Git & GitHub</span><span class="skill">UI/UX Principles</span><span class="skill">Web Applications</span><span class="skill">Creative Design</span></div>
+</div>
+</section>
+<section id="portfolio" class="dark-section">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">SELECTED WORK</span><h2>Featured <span class="gold">Projects.</span></h2><p>A selection of digital work and projects associated with ABEKAN.</p></div>
+<div class="projects-grid">
+<article class="project-card reveal"><div class="project-cover">KYANGWALI UNSA</div><div class="project-content"><span class="project-tag">EDUCATION • WEB PLATFORM</span><h3>Kyangwali Secondary School UNSA</h3><p>A student leadership and advocacy platform designed to support communication, student welfare and organisational activities.</p><a class="btn btn-outline" href="https://kyangwalissunsasec.netlify.app" target="_blank" rel="noopener">VIEW LIVE WEBSITE ↗</a></div></article>
+<article class="project-card reveal"><div class="project-cover">ABEKAN</div><div class="project-content"><span class="project-tag">PERSONAL BRAND • PORTFOLIO</span><h3>ABEKAN Portfolio</h3><p>This personal portfolio presents my work, interests, services and journey in web development and digital creativity.</p><a class="btn btn-outline" href="#home">YOU ARE HERE ↗</a></div></article>
+</div>
+</div>
+</section>
+<section id="process">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">HOW I APPROACH PROJECTS</span><h2>From idea to <span class="gold">reality.</span></h2><p>A simple process for approaching digital projects.</p></div>
+<div class="process-grid">
+<div class="process-card reveal"><div class="process-number">01</div><h3>Understand</h3><p>Learn about the idea, goals and needs of the project.</p></div>
+<div class="process-card reveal"><div class="process-number">02</div><h3>Design & Build</h3><p>Plan the experience and develop the website or digital solution.</p></div>
+<div class="process-card reveal"><div class="process-number">03</div><h3>Review & Launch</h3><p>Test the work, make improvements and prepare it for deployment.</p></div>
+</div>
+</div>
+</section>
+<section id="insights" class="dark-section">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">MY PERSPECTIVE</span><h2>Ideas that <span class="gold">matter.</span></h2><p>Some principles that guide my interest in digital creation.</p></div>
+<div class="insights-grid">
+<div class="insight-card reveal"><span class="gold">01 / DESIGN</span><h3>Good design has a purpose.</h3><p>A website should be attractive, clear and easy for people to use.</p></div>
+<div class="insight-card reveal"><span class="gold">02 / DIGITAL</span><h3>Every organisation deserves a voice.</h3><p>A useful online presence can help organisations share information and connect with people.</p></div>
+<div class="insight-card reveal"><span class="gold">03 / GROWTH</span><h3>Learning never stops.</h3><p>Every project is an opportunity to develop new skills and improve.</p></div>
+</div>
+</div>
+</section>
+<section id="pricing">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">PRICING</span><h2>Simple <span class="gold">Pricing.</span></h2><p>Transparent prices. Final price depends on your needs - chat me for a quote.</p></div>
+<div class="pricing-grid">
+<div class="price-card reveal"><h3>Basic</h3><div class="price">UGX 150,000+</div><p>1-page website<br>Landing page for business<br>WhatsApp button<br>Delivered in 3 days</p><a href="https://wa.me/256776078838?text=Hello%20ABEKAN,%20I%20want%20Basic%20website" class="btn btn-outline">CHOOSE BASIC</a></div>
+<div class="price-card featured reveal"><h3>Standard ⭐ Most Popular</h3><div class="price">UGX 350,000+</div><p>4-5 pages website<br>Business / School / Church<br>Google Setup<br>Contact Form<br>Delivered in 7 days</p><a href="https://wa.me/256776078838?text=Hello%20ABEKAN,%20I%20want%20Standard%20website" class="btn btn-primary">CHOOSE STANDARD</a></div>
+<div class="price-card reveal"><h3>Premium</h3><div class="price">UGX 700,000+</div><p>Full website + Database<br>Login / Admin Dashboard<br>Google + SEO Setup<br>1 Month Support</p><a href="https://wa.me/256776078838?text=Hello%20ABEKAN,%20I%20want%20Premium%20website" class="btn btn-outline">CHOOSE PREMIUM</a></div>
+</div>
+</div>
+</section>
+<section id="contact" class="dark-section">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">GET IN TOUCH</span><h2>Let's create something <span class="gold">meaningful.</span></h2><p>Have a project or an idea? Send me a message.</p></div>
+<div class="contact-grid">
+<div class="reveal"><h3>Let's talk about your next idea.</h3><p class="muted" style="margin-top:12px">You can reach me through email or WhatsApp. I welcome questions and project discussions.</p>
+<div class="contact-details">
+<div class="contact-item"><span class="symbol">✉</span><div><strong>Email</strong><small>Abekanilakkey77@gmail.com</small></div></div>
+<div class="contact-item"><span class="symbol">◉</span><div><strong>WhatsApp</strong><small>+256 776 078 838</small></div></div>
+<div class="contact-item"><span class="symbol">⌖</span><div><strong>Location</strong><small>Uganda</small></div></div>
+</div></div>
+<form class="contact-form reveal" id="contactForm">
+<div class="form-group"><label for="visitorName">YOUR NAME</label><input id="visitorName" type="text" placeholder="Enter your name" required></div>
+<div class="form-group"><label for="visitorEmail">YOUR EMAIL</label><input id="visitorEmail" type="email" placeholder="Enter your email" required></div>
+<div class="form-group"><label for="visitorSubject">SUBJECT</label><input id="visitorSubject" type="text" placeholder="What is your message about?" required></div>
+<div class="form-group"><label for="visitorMessage">MESSAGE</label><textarea id="visitorMessage" placeholder="Write your message here..." required></textarea></div>
+<button type="submit" class="btn btn-primary">SEND MESSAGE ↗</button><p class="form-status" id="formStatus" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+<section class="admin-section" id="admin">
+<div class="container">
+<div class="section-heading"><span class="eyebrow">PRIVATE AREA</span><h2>Admin <span class="gold">Dashboard.</span></h2><p>Sign in with a configured Supabase account to view stored enquiries.</p></div>
+<div class="admin-box">
+<div id="adminLogin"><label for="adminEmail">Admin email</label><input type="email" id="adminEmail" placeholder="Your admin email"><label for="adminPassword">Password</label><input type="password" id="adminPassword" placeholder="Your password"><button class="btn btn-primary" id="loginBtn" type="button">SIGN IN</button><p class="form-status" id="adminStatus"></p></div>
+<div id="adminPanel" hidden><h3>Welcome to your dashboard</h3><p class="muted">Stored contact enquiries:</p><div class="admin-results" id="enquiryList"></div><button class="btn btn-outline" id="logoutBtn" type="button">SIGN OUT</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-content">
+<div><a href="#home" class="brand"><span class="brand-mark">AI</span><span>ABEKAN</span></a><p style="margin-top:12px">© <span id="year"></span> ABEKAN. All rights reserved.</p><p>Founded by Abekani Ismail · Uganda</p></div>
+<div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Projects</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div>
+</div>
+</footer>
+<a href="https://wa.me/256776078838?text=Hello%20ABEKAN,%20I%20want%20a%20website" target="_blank" class="whatsapp-float">💬 Chat Me On WhatsApp</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://iiqvwmorewvatkijgykm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WW0ZO1yV-aD8_2iHI7z_3w_j_3Zf6oV";
+const supabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_SUPABASE") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+let db = null;
+if (supabaseConfigured && window.supabase) { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", function () { const open = navLinks.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open)); menuBtn.textContent = open ? "×" : "☰"; });
+document.querySelectorAll(".nav-links a").forEach(link => { link.addEventListener("click", function () { navLinks.classList.remove("open"); menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded", "false"); }); });
+const adminSection = document.getElementById("admin");
+function showAdminIfRequested() { if (location.hash === "#admin") { adminSection.classList.add("visible"); } else { adminSection.classList.remove("visible"); } }
+window.addEventListener("hashchange", showAdminIfRequested);
+showAdminIfRequested();
+document.getElementById("year").textContent = new Date().getFullYear();
+const revealElements = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) { const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("show"); observer.unobserve(entry.target); } }); }, { threshold: 0.12 }); revealElements.forEach(element => observer.observe(element)); } else { revealElements.forEach(element => element.classList.add("show")); }
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+contactForm.addEventListener("submit", async function (event) {
+event.preventDefault();
+const name = document.getElementById("visitorName").value.trim();
+const email = document.getElementById("visitorEmail").value.trim();
+const subject = document.getElementById("visitorSubject").value.trim();
+const message = document.getElementById("visitorMessage").value.trim();
+if (!name || !email || !subject || !message) { formStatus.textContent = "Please complete every field."; return; }
+const fullMessage = "Hello ABEKAN!\n\n" + "Name: " + name + "\n" + "Email: " + email + "\n" + "Subject: " + subject + "\n\n" + "Message:\n" + message;
+if (db) {
+const { error } = await db.from("abekan_messages").insert([{ name: name, email: email, subject: subject, message: message }]);
+if (error) { console.error("Database error:", error.message); formStatus.textContent = "The database could not save this message. Opening WhatsApp instead."; } else { formStatus.textContent = "Your message has been saved successfully."; contactForm.reset(); return; }
+}
+const whatsappURL = "https://wa.me/256776078838?text=" + encodeURIComponent(fullMessage);
+formStatus.textContent = "Opening WhatsApp so you can send your message.";
+window.open(whatsappURL, "_blank");
+});
+const adminLogin = document.getElementById("adminLogin");
+const adminPanel = document.getElementById("adminPanel");
+const adminStatus = document.getElementById("adminStatus");
+const enquiryList = document.getElementById("enquiryList");
+async function checkAdminSession() { if (!db) return; const { data } = await db.auth.getSession(); if (data.session) { await displayAdminDashboard(data.session); } }
+async function displayAdminDashboard(session) {
+const role = session.user.app_metadata?.role;
+if (role !== "admin") { adminStatus.textContent = "This account does not have administrator access."; await db.auth.signOut(); return; }
+adminLogin.hidden = true; adminPanel.hidden = false; await loadEnquiries();
+}
+async function loadEnquiries() {
+enquiryList.innerHTML = "<p>Loading messages...</p>";
+const { data, error } = await db.from("abekan_messages").select("*").order("created_at", { ascending: false }).limit(50);
+if (error) { enquiryList.innerHTML = "<p>Unable to load enquiries. Check your database permissions.</p>"; console.error(error); return; }
+if (!data || data.length === 0) { enquiryList.innerHTML = "<p>No enquiries yet.</p>"; return; }
+enquiryList.innerHTML = "";
+data.forEach(item => {
+const card = document.createElement("div"); card.className = "enquiry";
+const title = document.createElement("strong"); title.textContent = item.subject || "No subject";
+const details = document.createElement("p"); details.textContent = "From: " + item.name + " (" + item.email + ")";
+const message = document.createElement("p"); message.textContent = item.message;
+const date = document.createElement("small"); date.textContent = item.created_at ? new Date(item.created_at).toLocaleString() : "";
+card.append(title, details, message, date); enquiryList.appendChild(card);
+});
+}
+document.getElementById("loginBtn").addEventListener("click", async function () {
+if (!db) { adminStatus.textContent = "Supabase is not configured yet. Add your project URL and publishable key first."; return; }
+const email = document.getElementById("adminEmail").value.trim();
+const password = document.getElementById("adminPassword").value;
+if (!email || !password) { adminStatus.textContent = "Enter your email and password."; return; }
+adminStatus.textContent = "Signing in...";
+const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
+if (error) { adminStatus.textContent = error.message; return; }
+await displayAdminDashboard(data.session);
+});
+document.getElementById("logoutBtn").addEventListener("click", async function () {
+if (db) { await db.auth.signOut(); }
+adminLogin.hidden = false; adminPanel.hidden = true; adminStatus.textContent = "You have signed out."; document.getElementById("adminPassword").value = "";
+});
+checkAdminSession();
+</script>
+</body>
+</html>
