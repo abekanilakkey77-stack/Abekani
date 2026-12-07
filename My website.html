@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1425">
+<meta name="description" content="ABEKAN by Abekani Ismail. Professional website development and digital solutions worldwide.">
+<title>ABEKAN | Digital Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#091321;--panel:#112239;--gold:#d8b36a;--white:#f5f7fb;--muted:#a5b1c2;--line:#26364b}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1150px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#091321ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 28px Manrope;letter-spacing:2px}.logo span{color:var(--gold)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:12px;font-weight:700;color:#d3dbea}
+.links a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.btn{display:inline-block;background:var(--gold);color:#101827;padding:13px 22px;border-radius:6px;font-weight:800;font-size:13px;border:0;cursor:pointer}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.hero{padding:100px 0;background:radial-gradient(circle at 80% 30%,#203e5b,transparent 45%)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}
+h1{font:800 clamp(42px,6vw,75px)/1.12 Manrope;margin:20px 0}
+h1 span,h2 span{color:var(--gold)}
+p{color:var(--muted)}
+.hero p{max-width:600px;margin-bottom:25px}
+.hero-art{height:340px;display:grid;place-items:center}
+.mark{width:240px;height:240px;border:1px solid var(--gold);border-radius:35px;display:grid;place-items:center;background:linear-gradient(145deg,#203d5b,#101d30);box-shadow:0 25px 70px #0008}
+.mark strong{font:800 85px Manrope;color:var(--gold)}
+section{padding:85px 0}
+.dark{background:#0c1929}
+.heading{max-width:680px;margin-bottom:40px}
+.heading h2{font:800 clamp(30px,5vw,45px) Manrope;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);padding:27px;border-radius:11px}
+.card i{font-size:27px;color:var(--gold);margin-bottom:17px}
+.card h3{font:700 19px Manrope;margin-bottom:10px}
+.card p{font-size:13px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:330px;display:grid;place-items:center}
+.about-box strong{font:800 100px Manrope;color:#d8b36a55}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{background:var(--panel);padding:20px;text-align:center;border-radius:8px;border:1px solid var(--line)}
+.skill i{display:block;color:var(--gold);font-size:26px;margin-bottom:10px}
+.skill b{font-size:13px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.project-img{height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#213c59,#101a2b);color:var(--gold);font-size:55px}
+.project-body{padding:24px}
+.project-body p{font-size:13px;margin:10px 0}
+.project-body a{color:var(--gold);font-size:12px;font-weight:800}
+.tags{color:var(--gold);font-size:11px;letter-spacing:1px}
+.price{font:800 24px Manrope;color:var(--gold);margin:15px 0}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}
+form,.admin-box{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:12px}
+.field{margin-bottom:15px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+input,textarea,select{width:100%;padding:13px;background:#091827;border:1px solid var(--line);border-radius:6px;color:white;outline:none}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.contact-line{margin:23px 0;display:flex;gap:14px;align-items:center}
+.contact-line i{color:var(--gold);font-size:20px}
+.contact-line small{display:block;color:var(--muted)}
+#admin{display:none}
+#adminResults{overflow-wrap:anywhere}
+.admin-item{padding:15px;border-bottom:1px solid var(--line)}
+footer{padding:45px 0 20px;background:#07101d}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-grid a{display:block;color:var(--muted);font-size:13px;margin:8px 0}
+footer h4{color:var(--gold);margin-bottom:12px}
+.copy{text-align:center;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted)}
+#notice{margin-top:12px;color:var(--gold);font-size:13px}
+@media(max-width:800px){
+ .menu{display:block}
+ .links{display:none;position:absolute;top:75px;left:0;width:100%;background:#091321;padding:25px;flex-direction:column}
+ .links.open{display:flex}
+ .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
+ .hero-art{height:250px}
+ .grid,.pricing-grid{grid-template-columns:repeat(2,1fr)}
+ .skills{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ section{padding:65px 0}
+ .grid,.projects,.pricing-grid,.footer-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .hero{padding:70px 0}
+ h1{font-size:44px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a class="logo" href="#home">ABEKA<span>N.</span></a>
+<button class="menu" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu"><i class="fa fa-bars"></i></button>
+<div class="links">
+<a href="#home">HOME</a><a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a><a href="#skills">SKILLS</a>
+<a href="#portfolio">PORTFOLIO</a><a href="#pricing">PRICING</a>
+<a href="#contact">CONTACT</a><a href="#admin">ADMIN</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">WEB DEVELOPMENT • DIGITAL INNOVATION</div>
+<h1>Building Digital <span>Experiences</span> That Matter.</h1>
+<p>I'm Abekani Ismail, Founder of ABEKAN. I create professional websites and digital experiences that help individuals, organizations and businesses connect with the world.</p>
+<a href="#portfolio" class="btn">EXPLORE MY WORK →</a>
+<a href="#contact" class="btn outline">HIRE ME</a>
+<p style="margin-top:25px">● Available for project enquiries and collaborations</p>
+</div>
+<div class="hero-art"><div class="mark"><strong>AK.</strong></div></div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about">
+<div class="about-box"><strong>AK.</strong></div>
+<div>
+<div class="eyebrow">ABOUT THE FOUNDER</div>
+<h2 style="font:800 35px Manrope;margin:12px 0">Meet <span>Abekani Ismail.</span></h2>
+<p>Welcome to ABEKAN, a digital brand focused on website development, creative design and practical digital solutions.</p>
+<br>
+<p>My mission is to help people and organizations transform their ideas into professional digital experiences. I believe technology can create opportunities, connect people and make businesses more visible.</p>
+<br><b>Founder & Lead Web Developer</b>
+</div>
+</div>
+</section>
+
+<section class="dark" id="services">
+<div class="container">
+<div class="heading"><div class="eyebrow">WHAT I OFFER</div><h2>Professional <span>Services.</span></h2><p>Digital solutions for people, organizations and businesses.</p></div>
+<div class="grid">
+<div class="card"><i class="fa fa-laptop-code"></i><h3>Website Development</h3><p>Professional business, organization and personal websites.</p></div>
+<div class="card"><i class="fa fa-pen-ruler"></i><h3>Website Design</h3><p>Modern layouts, attractive branding and user-friendly experiences.</p></div>
+<div class="card"><i class="fa fa-wand-magic-sparkles"></i><h3>Website Redesign</h3><p>Improve the appearance and usability of existing websites.</p></div>
+<div class="card"><i class="fa fa-database"></i><h3>Database Integration</h3><p>Database-connected websites and information management.</p></div>
+<div class="card"><i class="fa fa-user-shield"></i><h3>Web Applications</h3><p>Interactive applications, login systems and dashboards.</p></div>
+<div class="card"><i class="fa fa-cloud-arrow-up"></i><h3>Website Deployment</h3><p>Website publishing, hosting and deployment assistance.</p></div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<div class="heading"><div class="eyebrow">MY TOOLKIT</div><h2>Skills & <span>Technologies.</span></h2><p>Technologies and platforms used in my development journey.</p></div>
+<div class="skills">
+<div class="skill"><i class="fab fa-html5"></i><b>HTML5</b></div>
+<div class="skill"><i class="fab fa-css3-alt"></i><b>CSS3</b></div>
+<div class="skill"><i class="fab fa-js"></i><b>JavaScript</b></div>
+<div class="skill"><i class="fab fa-github"></i><b>GitHub</b></div>
+<div class="skill"><i class="fas fa-database"></i><b>Supabase</b></div>
+<div class="skill"><i class="fas fa-cloud"></i><b>Netlify</b></div>
+<div class="skill"><i class="fas fa-mobile-alt"></i><b>Responsive Design</b></div>
+<div class="skill"><i class="fas fa-palette"></i><b>UI/UX Design</b></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="portfolio">
+<div class="container">
+<div class="heading"><div class="eyebrow">MY WORK</div><h2>Featured <span>Projects.</span></h2><p>Selected digital projects and work in progress.</p></div>
+<div class="projects">
+<div class="project">
+<div class="project-img"><i class="fas fa-graduation-cap"></i></div>
+<div class="project-body">
+<div class="tags">EDUCATION • ORGANIZATION • WEB DESIGN</div>
+<h3>Kyangwali Secondary School UNSA</h3>
+<p>A student leadership platform presenting organizational information, student welfare, announcements and engagement.</p>
+<a href="https://kyangwalissunsa.netlify.app" target="_blank" rel="noopener">VISIT LIVE WEBSITE ↗</a>
+</div>
+</div>
+<div class="project">
+<div class="project-img"><i class="fas fa-building"></i></div>
+<div class="project-body">
+<div class="tags">BUSINESS • WEB DEVELOPMENT</div>
+<h3>Your Next Project</h3>
+<p>Let's create a modern online presence for your organization, business or personal brand.</p>
+<a href="#contact">START A PROJECT →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="container">
+<div class="heading"><div class="eyebrow">MY WORKFLOW</div><h2>How I Work.</h2></div>
+<div class="grid">
+<div class="card"><i class="fa fa-comments"></i><h3>01. Discovery</h3><p>Understand your needs and project goals.</p></div>
+<div class="card"><i class="fa fa-pencil-ruler"></i><h3>02. Design</h3><p>Plan the website structure and appearance.</p></div>
+<div class="card"><i class="fa fa-code"></i><h3>03. Development</h3><p>Build and test the website.</p></div>
+<div class="card"><i class="fa fa-rocket"></i><h3>04. Launch</h3><p>Publish your website and hand over the project.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="pricing">
+<div class="container">
+<div class="heading"><div class="eyebrow">PROJECT PACKAGES</div><h2>Flexible <span>Pricing.</span></h2><p>Each project receives a quotation based on its requirements. No invented fixed prices.</p></div>
+<div class="grid">
+<div class="card"><h3>Starter Website</h3><div class="price">Custom Quote</div><p>For individuals and small businesses.</p><br><p>✓ Landing page<br>✓ Responsive design<br>✓ Contact information</p><br><a class="btn" href="#contact">REQUEST QUOTE</a></div>
+<div class="card" style="border-color:var(--gold)"><h3>Professional Website</h3><div class="price">Custom Quote</div><p>For organizations and growing businesses.</p><br><p>✓ Multiple pages<br>✓ Portfolio or services<br>✓ Contact forms<br>✓ SEO setup</p><br><a class="btn" href="#contact">REQUEST QUOTE</a></div>
+<div class="card"><h3>Advanced Platform</h3><div class="price">Custom Quote</div><p>For projects needing additional features.</p><br><p>✓ Database integration<br>✓ User authentication<br>✓ Admin dashboard<br>✓ Custom functionality</p><br><a class="btn" href="#contact">REQUEST QUOTE</a></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="heading"><div class="eyebrow">LET'S CONNECT</div><h2>Start Your <span>Project.</span></h2><p>Tell me what you want to build. Let's turn your idea into a digital experience.</p></div>
+<div class="contact-grid">
+<div>
+<h3>Abekani Ismail</h3><p>Founder & Lead Web Developer</p>
+<div class="contact-line"><i class="fas fa-envelope"></i><div><b>Email</b><small>Abekanilakkey77@gmail.com</small></div></div>
+<div class="contact-line"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><small>+256 776 078 838</small></div></div>
+<div class="contact-line"><i class="fas fa-globe"></i><div><b>Location</b><small>Uganda • Working with clients worldwide</small></div></div>
+<a class="btn" href="https://wa.me/256776078838" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
+</div>
+<form id="contactForm">
+<div class="form-grid">
+<div class="field"><label>Full Name</label><input name="name" required placeholder="Your name"></div>
+<div class="field"><label>Email</label><input name="email" type="email" required placeholder="Your email"></div>
+</div>
+<div class="field"><label>Service</label><select name="service" required><option value="">Choose a service</option><option>Website Development</option><option>Website Design</option><option>Website Redesign</option><option>Database Integration</option><option>Web Application</option><option>Other</option></select></div>
+<div class="field"><label>Project Details</label><textarea name="message" required placeholder="Describe your project..."></textarea></div>
+<button class="btn" type="submit" style="width:100%">SEND ENQUIRY →</button>
+<div id="notice" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="dark" id="admin">
+<div class="container">
+<div class="heading"><div class="eyebrow">PRIVATE MANAGEMENT</div><h2>Admin <span>Dashboard.</span></h2><p>Authorized administrator access only.</p></div>
+<div class="admin-box" id="adminLogin">
+<div class="field"><label>Admin Email</label><input type="email" id="adminEmail" placeholder="Administrator email"></div>
+<div class="field"><label>Password</label><input type="password" id="adminPassword" placeholder="Password"></div>
+<button class="btn" onclick="adminSignIn()">ADMIN LOGIN</button>
+<p id="adminNotice" style="margin-top:12px"></p>
+</div>
+<div class="admin-box" id="adminPanel" style="display:none">
+<h3>Welcome, Administrator</h3>
+<p>Manage enquiries submitted through the website.</p>
+<button class="btn" onclick="loadEnquiries()">REFRESH ENQUIRIES</button>
+<button class="btn outline" onclick="adminSignOut()">LOG OUT</button>
+<div id="adminResults" style="margin-top:20px"></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div><a class="logo" href="#home">ABEKA<span>N.</span></a><p>Building digital experiences. Connecting businesses to the world.</p></div>
+<div><h4>EXPLORE</h4><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a></div>
+<div><h4>CONTACT</h4><a href="mailto:Abekanilakkey77@gmail.com">Email ABEKAN</a><a href="https://wa.me/256776078838">WhatsApp</a></div>
+</div>
+<div class="copy">© <span id="year"></span> ABEKAN — Abekani Ismail. All rights reserved.</div>
+</div>
+</footer>
+
+<script>
+// 1. SUPABASE CONFIGURATION
+// Replace these two placeholders with your own Supabase project details.
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+
+let db = null;
+let adminUser = null;
+
+if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+// 2. CLIENT ENQUIRY FORM
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+ e.preventDefault();
+ const form = e.target;
+ const data = Object.fromEntries(new FormData(form).entries());
+ const notice = document.getElementById("notice");
+ notice.textContent = "Sending your enquiry...";
+
+ if (db) {
+   const {error} = await db.from("enquiries").insert([{
+     name:data.name,
+     email:data.email,
+     service:data.service,
+     message:data.message
+   }]);
+   if (error) {
+     notice.textContent = "We could not save your enquiry. Please contact us on WhatsApp.";
+     return;
+   }
+   notice.textContent = "Thank you! Your enquiry has been received.";
+   form.reset();
+ } else {
+   const text = `Hello ABEKAN!%0AName: ${encodeURIComponent(data.name)}%0AEmail: ${encodeURIComponent(data.email)}%0AService: ${encodeURIComponent(data.service)}%0ADetails: ${encodeURIComponent(data.message)}`;
+   window.open("https://wa.me/256776078838?text="+text, "_blank");
+   notice.textContent = "Your enquiry is ready to send through WhatsApp. Please complete sending it there.";
+ }
+});
+
+// 3. ADMIN AUTHENTICATION
+async function adminSignIn() {
+ const notice = document.getElementById("adminNotice");
+ if (!db) {
+  notice.textContent = "Connect Supabase before using administrator login.";
+  return;
+ }
+ const email = document.getElementById("adminEmail").value;
+ const password = document.getElementById("adminPassword").value;
+ const {data,error} = await db.auth.signInWithPassword({email,password});
+ if (error) {
+  notice.textContent = "Login failed. Check your credentials and administrator access.";
+  return;
+ }
+ adminUser = data.user;
+ document.getElementById("adminLogin").style.display = "none";
+ document.getElementById("adminPanel").style.display = "block";
+ loadEnquiries();
+}
+
+async function loadEnquiries() {
+ if (!db || !adminUser) return;
+ const results = document.getElementById("adminResults");
+ results.textContent = "Loading...";
+ const {data,error} = await db.from("enquiries").select("*").order("created_at",{ascending:false});
+ if (error) {
+  results.textContent = "Unable to load enquiries. Check administrator permissions.";
+  return;
+ }
+ results.innerHTML = "";
+ if (!data.length) {
+  results.textContent = "No enquiries received yet.";
+  return;
+ }
+ data.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "admin-item";
+  const title = document.createElement("strong");
+  title.textContent = item.name + " — " + item.service;
+  const email = document.createElement("p");
+  email.textContent = item.email;
+  const message = document.createElement("p");
+  message.textContent = item.message;
+  card.append(title,email,message);
+  results.appendChild(card);
+ });
+}
+
+async function adminSignOut() {
+ if (db) await db.auth.signOut();
+ adminUser = null;
+ document.getElementById("adminPanel").style.display = "none";
+ document.getElementById("adminLogin").style.display = "block";
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <meta property="og:title" content="ABEKAN | Abekani Ismail - Web Developer Uganda">
 <meta property="og:description" content="I build fast, beautiful websites that bring customers. Based in Uganda, building for the world.">
 <meta property="og:type" content="website">
-<meta name="google-site-verification" content="xHurWaNFHDVNoxE9PsATJ5eOuB58_EzaMuwuHWcEjJA" />
+<meta name="google-site-verification" content="PASTE_YOUR_NEW_CODE_HERE">
 <title>ABEKAN | Abekani Ismail - Web Developer Uganda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -83,6 +83,11 @@ header{position:sticky;top:0;z-index:1000;background:rgba(7,17,31,.95);backdrop-
 .project-content h3{font-size:21px;margin:10px 0}
 .project-content p{color:var(--muted);font-size:14px;margin-bottom:20px}
 .project-tag{color:var(--gold);font-size:10px;letter-spacing:1px}
+.gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.gallery-grid img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line);cursor:pointer;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.03);border-color:var(--gold)}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;place-items:center;text-align:center;padding:20px}
+#lightbox img{max-width:90%;max-height:80vh;border-radius:16px}
 .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .process-card{border-top:1px solid var(--gold);padding:25px 10px}
 .process-number{font-size:35px;color:var(--gold);font-weight:800}
@@ -131,6 +136,7 @@ footer{padding:35px 0;border-top:1px solid var(--line);background:#050d18}
 .nav-links.open{display:flex}
 .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
 .services-grid,.insights-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
 .hero{min-height:auto}
 }
 @media(max-width:560px){
@@ -150,7 +156,7 @@ section{padding:70px 0}
 <a href="#home" class="brand"><span class="brand-mark">AI</span><span>ABEKAN</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 <nav class="nav-links" id="navLinks">
-<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#expertise">EXPERTISE</a><a href="#portfolio">PORTFOLIO</a><a href="#pricing">PRICING</a><a href="#contact">LET'S TALK</a><a href="#admin">ADMIN</a>
+<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#expertise">EXPERTISE</a><a href="#portfolio">PORTFOLIO</a><a href="#gallery">GALLERY</a><a href="#pricing">PRICING</a><a href="#contact">LET'S TALK</a><a href="#admin">ADMIN</a>
 </nav>
 </div>
 </header>
@@ -165,7 +171,7 @@ section{padding:70px 0}
 <p class="hero-note">BASED IN UGANDA · BUILDING FOR THE DIGITAL WORLD</p>
 </div>
 <div class="profile-card reveal" style="padding:0;overflow:hidden">
-<img src="profile.jpg" alt="Abekani Ismail" style="width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0">
+<img src="profile-new.jpg" alt="Abekani Ismail" style="width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0">
 <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(7,17,31,.95) 0%, rgba(7,17,31,0) 45%);z-index:1"></div>
 <div class="profile-label" style="z-index:2"><span>ABEKANI ISMAIL</span><span>FOUNDER & DEVELOPER</span></div>
 </div>
@@ -213,6 +219,26 @@ section{padding:70px 0}
 </div>
 </div>
 </section>
+<section id="gallery" class="dark-section">
+<div class="container">
+<div class="section-heading reveal"><span class="eyebrow">MY GALLERY</span><h2>Faces Behind <span class="gold">ABEKAN.</span></h2><p>12 looks, one founder. Tap any photo to see it big.</p></div>
+<div class="gallery-grid reveal">
+<img src="gallery-1.jpg" alt="Abekani Ismail - Intro" onclick="openLightbox(this.src)">
+<img src="gallery-2.jpg" alt="Abekani Ismail - Cool Look" onclick="openLightbox(this.src)">
+<img src="gallery-3.jpg" alt="Abekani Ismail - Smart Look" onclick="openLightbox(this.src)">
+<img src="gallery-4.jpg" alt="Abekani Ismail - Thinking" onclick="openLightbox(this.src)">
+<img src="gallery-5.jpg" alt="Abekani Ismail - Side Profile" onclick="openLightbox(this.src)">
+<img src="gallery-6.jpg" alt="Abekani Ismail - Pointing" onclick="openLightbox(this.src)">
+<img src="gallery-7.jpg" alt="Abekani Ismail - Hoodie" onclick="openLightbox(this.src)">
+<img src="gallery-8.jpg" alt="Abekani Ismail - Thumbs Up" onclick="openLightbox(this.src)">
+<img src="gallery-9.jpg" alt="Abekani Ismail - Outdoor" onclick="openLightbox(this.src)">
+<img src="gallery-10.jpg" alt="Abekani Ismail - The End" onclick="openLightbox(this.src)">
+<img src="gallery-11.jpg" alt="Abekani Ismail - Pink Professional" onclick="openLightbox(this.src)">
+<img src="gallery-12.jpg" alt="Abekani Ismail - Leadership Speaking" onclick="openLightbox(this.src)">
+</div>
+</div>
+</section>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg"><p style="color:white;margin-top:10px">Tap to close ✕</p></div>
 <section id="process">
 <div class="container">
 <div class="section-heading reveal"><span class="eyebrow">HOW I APPROACH PROJECTS</span><h2>From idea to <span class="gold">reality.</span></h2><p>A simple process for approaching digital projects.</p></div>
@@ -276,7 +302,7 @@ section{padding:70px 0}
 <footer>
 <div class="container footer-content">
 <div><a href="#home" class="brand"><span class="brand-mark">AI</span><span>ABEKAN</span></a><p style="margin-top:12px">© <span id="year"></span> ABEKAN. All rights reserved.</p><p>Founded by Abekani Ismail · Uganda</p></div>
-<div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Projects</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div>
+<div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#portfolio">Projects</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div>
 </div>
 </footer>
 <a href="https://wa.me/256776078838?text=Hello%20ABEKAN,%20I%20want%20a%20website" target="_blank" class="whatsapp-float">💬 Chat Me On WhatsApp</a>
@@ -287,6 +313,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_WW0ZO1yV-aD8_2iHI7z_3w_j_3Zf6oV";
 const supabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_SUPABASE") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
 let db = null;
 if (supabaseConfigured && window.supabase) { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+function openLightbox(src){document.getElementById("lightboxImg").src=src;document.getElementById("lightbox").style.display="grid";}
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 menuBtn.addEventListener("click", function () { const open = navLinks.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open)); menuBtn.textContent = open ? "×" : "☰"; });
