@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abekanilakkey77-stack.github.io/Abekani/sitemap.xml
