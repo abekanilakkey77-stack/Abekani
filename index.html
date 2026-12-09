@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- WhatsApp / Google Preview -->
+<head>
 <title>ABEKAN | Abekani Ismail - Web Developer in Uganda</title>
 <meta name="description" content="I build fast, modern websites for businesses in Uganda. Check my work, services & contact me.">
 <meta property="og:title" content="ABEKAN | Abekani Ismail - Web Developer in Uganda">
@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://abekanilakkey77-stack.github.io/Abekani/abekan-logo.png">
 <meta property="og:url" content="https://abekanilakkey77-stack.github.io/Abekani/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><!-- Google Analytics -->
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YS538ZX1BY"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -16,7 +16,6 @@
   gtag('js', new Date());
   gtag('config', 'G-YS538ZX1BY');
 </script>
-<!-- End Google Analytics -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
@@ -346,9 +345,8 @@ section{padding:70px 0}
 <script>
 const SUPABASE_URL = "https://iiqvwmorewvatkijgykm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WW0ZO1yV-aD8_2iHI7z_3w_j_3Zf6oV";
-const supabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_SUPABASE") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
 let db = null;
-if (supabaseConfigured && window.supabase) { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+if (window.supabase) { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
 function openLightbox(src){document.getElementById("lightboxImg").src=src;document.getElementById("lightbox").style.display="grid";}
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
@@ -370,29 +368,27 @@ const email = document.getElementById("visitorEmail").value.trim();
 const subject = document.getElementById("visitorSubject").value.trim();
 const message = document.getElementById("visitorMessage").value.trim();
 if (!name || !email || !subject || !message) { formStatus.textContent = "Please complete every field."; return; }
-const fullMessage = "Hello ABEKAN!\n\n" + "Name: " + name + "\n" + "Email: " + email + "\n" + "Subject: " + subject + "\n\n" + "Message:\n" + message;
+formStatus.textContent = "Sending...";
 if (db) {
 const { error } = await db.from("abekan_messages").insert([{ name: name, email: email, subject: subject, message: message }]);
-if (error) { console.error("Database error:", error.message); formStatus.textContent = "The database could not save this message. Opening WhatsApp instead."; } else { formStatus.textContent = "Your message has been saved successfully."; contactForm.reset(); return; }
+if (error) { console.error(error); formStatus.textContent = "Database error: " + error.message + " — Opening WhatsApp instead."; }
+else { formStatus.textContent = "Your message has been saved successfully."; contactForm.reset(); return; }
 }
-const whatsappURL = "https://wa.me/256776078838?text=" + encodeURIComponent(fullMessage);
-formStatus.textContent = "Opening WhatsApp so you can send your message.";
-window.open(whatsappURL, "_blank");
+const fullMessage = "Hello ABEKAN!\n\nName: " + name + "\nEmail: " + email + "\nSubject: " + subject + "\n\nMessage:\n" + message;
+window.open("https://wa.me/256776078838?text=" + encodeURIComponent(fullMessage), "_blank");
 });
 const adminLogin = document.getElementById("adminLogin");
 const adminPanel = document.getElementById("adminPanel");
 const adminStatus = document.getElementById("adminStatus");
 const enquiryList = document.getElementById("enquiryList");
-async function checkAdminSession() { if (!db) return; const { data } = await db.auth.getSession(); if (data.session) { await displayAdminDashboard(data.session); } }
-async function displayAdminDashboard(session) {
-const role = session.user.app_metadata?.role;
-if (role !== "admin") { adminStatus.textContent = "This account does not have administrator access."; await db.auth.signOut(); return; }
+async function checkAdminSession() { if (!db) return; const { data } = await db.auth.getSession(); if (data.session) { await displayAdminDashboard(); } }
+async function displayAdminDashboard() {
 adminLogin.hidden = true; adminPanel.hidden = false; await loadEnquiries();
 }
 async function loadEnquiries() {
 enquiryList.innerHTML = "<p>Loading messages...</p>";
 const { data, error } = await db.from("abekan_messages").select("*").order("created_at", { ascending: false }).limit(50);
-if (error) { enquiryList.innerHTML = "<p>Unable to load enquiries. Check your database permissions.</p>"; console.error(error); return; }
+if (error) { enquiryList.innerHTML = "<p>Unable to load: " + error.message + "</p>"; return; }
 if (!data || data.length === 0) { enquiryList.innerHTML = "<p>No enquiries yet.</p>"; return; }
 enquiryList.innerHTML = "";
 data.forEach(item => {
@@ -405,14 +401,14 @@ card.append(title, details, message, date); enquiryList.appendChild(card);
 });
 }
 document.getElementById("loginBtn").addEventListener("click", async function () {
-if (!db) { adminStatus.textContent = "Supabase is not configured yet. Add your project URL and publishable key first."; return; }
+if (!db) { adminStatus.textContent = "Supabase is not configured yet."; return; }
 const email = document.getElementById("adminEmail").value.trim();
 const password = document.getElementById("adminPassword").value;
 if (!email || !password) { adminStatus.textContent = "Enter your email and password."; return; }
 adminStatus.textContent = "Signing in...";
 const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
 if (error) { adminStatus.textContent = error.message; return; }
-await displayAdminDashboard(data.session);
+await displayAdminDashboard();
 });
 document.getElementById("logoutBtn").addEventListener("click", async function () {
 if (db) { await db.auth.signOut(); }
